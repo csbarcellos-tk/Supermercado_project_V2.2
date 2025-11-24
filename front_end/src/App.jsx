@@ -1,11 +1,10 @@
 import './App.css'
+import HomerPage from './page/HomePage'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      
+      <HomerPage />
     </>
   )
 }
