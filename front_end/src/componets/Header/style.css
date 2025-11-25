@@ -162,7 +162,7 @@
     font-weight: 600;
 }
 
-/* Navegação */
+/* Navegação - CORRIGIDO (SEM VERDE PERMANENTE) */
 .header-nav {
     background: #2c3e50;
     border-top: 1px solid #34495e;
@@ -181,20 +181,24 @@
     text-decoration: none;
     padding: 1rem 0;
     font-weight: 500;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
     position: relative;
+    border: none;
+    background: none;
+    cursor: pointer;
 }
 
 .nav-link:hover {
     color: #3498db;
 }
 
-.nav-link.highlight {
+/* Estado ativo para TODOS os links (incluindo Ofertas) */
+.nav-link.active {
     color: #2ecc71;
     font-weight: 600;
 }
 
-.nav-link.highlight::after {
+.nav-link.active::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -202,6 +206,16 @@
     right: 0;
     height: 2px;
     background: #2ecc71;
+}
+
+/* REMOVE COMPLETAMENTE a classe highlight que causa o verde permanente */
+.nav-link.highlight {
+    color: #ecf0f1 !important; /* Volta para a cor normal */
+    font-weight: 500 !important; /* Volta para o peso normal */
+}
+
+.nav-link.highlight::after {
+    display: none !important; /* Remove completamente a barra verde */
 }
 
 /* Menu Mobile */
@@ -257,6 +271,17 @@
 
 .mobile-link:hover {
     color: #3498db;
+}
+
+.mobile-link.active {
+    color: #2ecc71;
+    font-weight: 600;
+}
+
+/* Remove também o highlight do mobile se existir */
+.mobile-link.highlight {
+    color: #2c3e50 !important;
+    font-weight: 500 !important;
 }
 
 .mobile-actions {
