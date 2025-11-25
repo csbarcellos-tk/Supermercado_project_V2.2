@@ -24,6 +24,10 @@ public class FuncionarioModel {
     private UUID id;
     @Column(nullable = false)
     private String nome;
+    @Column(nullable = false, unique = true)
+    private String email;
+    @Column(nullable = false)
+    private String senha;
     @Column(nullable = false)
     private String cargo;
     @Column(nullable = false)

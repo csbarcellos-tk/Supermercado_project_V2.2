@@ -4,7 +4,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import api from '../../services/api';
 
-// 🔹 SCHEMA PARA CLIENTE
 const esquemaDeCadastro = yup.object({
     nome: yup
         .string()
@@ -41,7 +40,6 @@ export default function CadastroClientePage() {
         }
     });
 
-    // 🔹 ENVIO DO FORMULÁRIO PARA CADASTRAR CLIENTE
     async function enviarDados(dadosDoFormulario) {
         const dadosApi = {
             nome: dadosDoFormulario.nome,
@@ -81,7 +79,6 @@ export default function CadastroClientePage() {
         await enviarDados(dados);
     };
 
-    // 🔹 TESTAR GET /clientes
     const testarEndpointsAPI = async () => {
         console.log('🧪 Testando GET /clientes...');
         
@@ -95,7 +92,6 @@ export default function CadastroClientePage() {
         }
     };
 
-    // 🔹 TESTAR POST /clientes
     const testarPostEndpoints = async () => {
         console.log('🧪 Testando POST /clientes...');
 

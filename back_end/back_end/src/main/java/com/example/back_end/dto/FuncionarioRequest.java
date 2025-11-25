@@ -11,6 +11,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class FuncionarioRequest {
     private String nome;
+    private String email;
+    private String senha;
     private String cargo;
     private LocalDate dataAdmissao;
     private double salario;

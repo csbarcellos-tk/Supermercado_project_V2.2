@@ -1,0 +1,180 @@
+.ofertas-page {
+    padding-top: 160px;
+    min-height: 100vh;
+    background: #f5f5f5;
+}
+
+.ofertas-hero {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+    color: white;
+}
+
+.ofertas-hero h1 {
+    font-size: 3rem;
+    margin: 0 0 1rem;
+}
+
+.ofertas-hero p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+}
+
+.ofertas-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.ofertas-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.info-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.info-card h3 {
+    margin: 0 0 0.5rem;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.info-card p {
+    color: #666;
+    margin: 0;
+}
+
+.ofertas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.oferta-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.oferta-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.desconto-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    z-index: 1;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+}
+
+.oferta-imagem {
+    background: linear-gradient(135deg, #ff6b6b20 0%, #ee5a6f20 100%);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+}
+
+.oferta-info {
+    padding: 1.5rem;
+}
+
+.oferta-nome {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.oferta-unidade {
+    color: #999;
+    font-size: 0.9rem;
+    margin: 0 0 1rem;
+}
+
+.precos {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.preco-antigo {
+    font-size: 1rem;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.preco-oferta {
+    font-size: 1.8rem;
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+.btn-comprar {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-comprar:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .ofertas-hero h1 {
+        font-size: 2rem;
+    }
+
+    .ofertas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .ofertas-info {
+        grid-template-columns: 1fr;
+    }
+
+    .ofertas-grid {
+        grid-template-columns: 1fr;
+    }
+}

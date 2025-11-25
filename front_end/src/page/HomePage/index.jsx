@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import api from '../../service/api';
+import Header from '../../componets/Header';
+import Footer from '../../componets/Footer';
 import './style.css';
 
 export default function HomerPage() {
@@ -35,6 +37,8 @@ export default function HomerPage() {
 
 
     return (
+        <>
+        <Header />
         <section className='home'>
             {/* Hero Section */}
             <div className='home__hero'>
@@ -168,30 +172,8 @@ export default function HomerPage() {
                     </div>
                 </div>
             </div>
-
-            {/* CTA Section */}
-            <div className='cta-section'>
-                <div className='container'>
-                    <div className='cta-content'>
-                        <h2>Precisa de Ajuda?</h2>
-                        <p>Nossa equipe está pronta para te atender</p>
-                        <div className='cta-actions'>
-                            <button className='btn btn--outline'>
-                                <span className='btn-icon'>📞</span>
-                                (11) 1234-5678
-                            </button>
-                            <button className='btn btn--outline'>
-                                <span className='btn-icon'>💬</span>
-                                WhatsApp
-                            </button>
-                            <button className='btn btn--outline'>
-                                <span className='btn-icon'>📍</span>
-                                Ver Localização
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </section>
+        <Footer />
+        </>
     )
 }

@@ -48,11 +48,11 @@ export default function CadastroPage() {
         
         console.log('🎯 INICIANDO CADASTRO...');
         console.log('📦 Dados enviados:', dadosApi);
-        console.log('🌐 URL da requisição: POST http://localhost:8080/usuario'); // ✅ MUDADO
+        console.log('🌐 URL da requisição: POST http://localhost:8080/usuario');
         
         try {
             console.log('🔄 Fazendo requisição para API...');
-            const resposta = await api.post('/usuario', dadosApi); // ✅ MUDADO: /usuario → /usuarios
+            const resposta = await api.post('/usuario', dadosApi);
             
             console.log('✅ RESPOSTA DA API:', {
                 status: resposta.status,
@@ -75,7 +75,6 @@ export default function CadastroPage() {
                 request: erro.request
             });
             
-            // Mensagens de erro mais específicas
             if (erro.code === 'ERR_NETWORK') {
                 alert('❌ Erro de conexão: Spring Boot não está respondendo. Verifique se está rodando na porta 8080.');
             } else if (erro.response?.status === 404) {
@@ -85,7 +84,6 @@ export default function CadastroPage() {
             } else if (erro.response?.data?.message) {
                 alert(`❌ Erro: ${erro.response.data.message}`);
             } else if (erro.response?.data) {
-                // Tenta mostrar qualquer mensagem de erro do Spring Boot
                 alert(`❌ Erro: ${JSON.stringify(erro.response.data)}`);
             } else {
                 alert('❌ Erro ao cadastrar usuário: ' + erro.message);
@@ -97,11 +95,9 @@ export default function CadastroPage() {
         await enviarDados(dados);
     };
 
-    // Função para testar a API manualmente - AGORA TESTA AMBOS OS ENDPOINTS
     const testarEndpointsAPI = async () => {
         console.log('🧪 TESTANDO ENDPOINTS DA API...');
         
-        // Testa GET /usuarios
         try {
             console.log('🔄 Testando GET /usuario...');
             const resposta = await api.get('/usuario');
@@ -109,8 +105,7 @@ export default function CadastroPage() {
             alert(`✅ GET /usuario funciona! ${resposta.data.length} usuários encontrados.`);
         } catch (erro) {
             console.error('❌ GET /usuario - FALHOU:', erro);
-            
-            // Se /usuarios falhar, testa /usuario
+
             try {
                 console.log('🔄 Tentando GET /usuari...');
                 const resposta2 = await api.get('/usuario');
@@ -123,7 +118,6 @@ export default function CadastroPage() {
         }
     };
 
-    // Função para testar POST em ambos endpoints
     const testarPostEndpoints = async () => {
         const dadosTeste = {
             nome: "Usuário Teste",
@@ -132,8 +126,7 @@ export default function CadastroPage() {
         };
         
         console.log('🧪 TESTANDO POST EM AMBOS ENDPOINTS...');
-        
-        // Testa POST /usuarios
+
         try {
             console.log('🔄 Testando POST /usuario...');
             const resposta = await api.post('/usuario', dadosTeste);
@@ -141,8 +134,7 @@ export default function CadastroPage() {
             alert('✅ POST /usuario funciona! Usuário criado.');
         } catch (erro) {
             console.error('❌ POST /usuario - FALHOU:', erro);
-            
-            // Testa POST /usuario
+
             try {
                 console.log('🔄 Testando POST /usuario...');
                 const resposta2 = await api.post('/usuario', dadosTeste);
@@ -159,7 +151,6 @@ export default function CadastroPage() {
         <div className="cadastro-container">
             <h1>📝 Cadastro de Usuário</h1>
 
-            {/* Botões de teste */}
             <div className="test-buttons">
                 <button 
                     type="button" 
