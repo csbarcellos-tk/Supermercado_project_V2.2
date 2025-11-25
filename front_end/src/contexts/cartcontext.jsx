@@ -1,8 +1,10 @@
-// CartContext.jsx
+// src/context/CartContext.jsx
 import { createContext, useContext, useState } from 'react';
 
+// Criar o Context
 const CartContext = createContext();
 
+// Provider do Carrinho
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
 
@@ -12,12 +14,14 @@ export const CartProvider = ({ children }) => {
             const existingItem = prevItems.find(item => item.id === product.id);
             
             if (existingItem) {
+                // Se já existe, aumenta a quantidade
                 return prevItems.map(item =>
                     item.id === product.id
                         ? { ...item, quantity: item.quantity + 1 }
                         : item
                 );
             } else {
+                // Se é novo, adiciona com quantidade 1
                 return [...prevItems, { ...product, quantity: 1 }];
             }
         });
@@ -49,7 +53,7 @@ export const CartProvider = ({ children }) => {
         setCartItems([]);
     };
 
-    // Calcular total de itens
+    // Calcular total de itens (para o badge)
     const getTotalItems = () => {
         return cartItems.reduce((total, item) => total + item.quantity, 0);
     };
@@ -74,6 +78,7 @@ export const CartProvider = ({ children }) => {
     );
 };
 
+// Hook personalizado para usar o carrinho
 export const useCart = () => {
     const context = useContext(CartContext);
     if (!context) {

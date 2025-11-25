@@ -2,7 +2,7 @@ import './style.css'
 import { Link } from 'react-router-dom'
 
 const infoMercado = {
-    name: "CD de Sabá",
+    name: "Hiper +",
     cnpj: "12.345.678/0001-99",
     address: "Av. Brasil, 1000 - Salvador, BA",
     phone: "(71) 9879-9123",

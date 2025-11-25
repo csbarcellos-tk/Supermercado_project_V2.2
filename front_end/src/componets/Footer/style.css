@@ -1,7 +1,7 @@
 /* style.css */
 .footer {
-    background: #2c3e50;
-    color: #ecf0f1;
+    background: #1e293b;
+    color: #cbd5e1;
     margin-top: auto;
     position: relative;
     width: 100%;
@@ -24,7 +24,7 @@
 
 .footer-company-name {
     font-size: 1.3rem;
-    color: #3498db;
+    color: #3b82f6;
     display: block;
     margin-bottom: 0.5rem;
 }
@@ -53,7 +53,7 @@
 }
 
 .footer-section-title {
-    color: #3498db;
+    color: #3b82f6;
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
 }
@@ -65,14 +65,14 @@
 }
 
 .footer-link {
-    color: #ecf0f1;
+    color: #cbd5e1;
     text-decoration: none;
     font-size: 0.9rem;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease;
 }
 
 .footer-link:hover {
-    color: #3498db;
+    color: #3b82f6;
 }
 
 .footer-social {
@@ -87,14 +87,14 @@
     justify-content: center;
     width: 35px;
     height: 35px;
-    background: #34495e;
+    background: #334155;
     border-radius: 50%;
     text-decoration: none;
-    transition: background 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .social-link:hover {
-    background: #3498db;
+    background: #3b82f6;
 }
 
 .footer-email {
@@ -105,22 +105,22 @@
 }
 
 .footer-email a {
-    color: #ecf0f1;
+    color: #cbd5e1;
     text-decoration: none;
 }
 
 .footer-email a:hover {
-    color: #3498db;
+    color: #3b82f6;
 }
 
 .footer-bottom {
-    background: #1a252f;
+    background: #0f172a;
     padding: 1rem 2rem;
-    border-top: 1px solid #34495e;
+    border-top: 1px solid #334155;
 }
 
 .footer-copy {
-    color: #bdc3c7;
+    color: #94a3b8;
     font-size: 0.85rem;
     text-align: center;
     display: block;

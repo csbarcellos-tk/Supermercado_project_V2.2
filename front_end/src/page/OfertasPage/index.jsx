@@ -1,18 +1,54 @@
+import { useState, useMemo } from 'react';
 import Header from '../../componets/Header';
 import Footer from '../../componets/Footer';
+import { getProdutosEmOferta } from '../../data/produtos';
 import './style.css';
 
 export default function OfertasPage() {
-    const ofertas = [
-        { id: 1, nome: 'Arroz Tipo 1', precoAntigo: 29.90, precoOferta: 25.90, desconto: 13, unidade: '5kg', imagem: '🌾' },
-        { id: 2, nome: 'Feijão Preto', precoAntigo: 10.50, precoOferta: 8.50, desconto: 19, unidade: '1kg', imagem: '🫘' },
-        { id: 3, nome: 'Óleo de Soja', precoAntigo: 8.90, precoOferta: 6.90, desconto: 22, unidade: '900ml', imagem: '🫗' },
-        { id: 4, nome: 'Café Torrado', precoAntigo: 15.90, precoOferta: 12.90, desconto: 19, unidade: '500g', imagem: '☕' },
-        { id: 5, nome: 'Sabão em Pó', precoAntigo: 19.90, precoOferta: 15.90, desconto: 20, unidade: '1kg', imagem: '🧴' },
-        { id: 6, nome: 'Macarrão Espaguete', precoAntigo: 4.50, precoOferta: 3.80, desconto: 16, unidade: '500g', imagem: '🍝' },
-        { id: 7, nome: 'Biscoito Cream Cracker', precoAntigo: 4.20, precoOferta: 3.20, desconto: 24, unidade: '400g', imagem: '🍪' },
-        { id: 8, nome: 'Suco de Laranja', precoAntigo: 9.90, precoOferta: 7.90, desconto: 20, unidade: '1L', imagem: '🧃' },
-    ];
+    const [filtroCategoria, setFiltroCategoria] = useState('todas');
+    
+    // Pega produtos em oferta do arquivo centralizado
+    const todasOfertas = useMemo(() => getProdutosEmOferta(), []);
+    
+    // Categoriza as ofertas por tipo de desconto
+    const ofertas = useMemo(() => todasOfertas.map(produto => {
+        let categoria = 'dia';
+        let estoque = undefined;
+        
+        if (produto.desconto >= 30) {
+            categoria = 'super';
+            estoque = 'limitado';
+        } else if (produto.desconto >= 24 && produto.desconto < 30) {
+            categoria = 'especial';
+        } else if (produto.desconto >= 20 && produto.desconto < 24) {
+            categoria = 'dia';
+        }
+        
+        // Alguns produtos específicos são relâmpago
+        if ([24, 27, 74, 42, 48].includes(produto.id)) {
+            categoria = 'relampago';
+            estoque = 'limitado';
+        }
+        
+        // Alguns produtos de limpeza são categoria limpeza
+        if (produto.categoria === 'limpeza') {
+            categoria = 'limpeza';
+        }
+        
+        // Produtos de padaria
+        if (produto.categoria === 'padaria') {
+            categoria = 'padaria';
+        }
+        
+        return {
+            ...produto,
+            categoriaOferta: categoria,
+            precoOferta: produto.preco,
+            estoque
+        };
+    }), [todasOfertas]);
+
+    /* Ofertas agora vêm do arquivo centralizado produtos.jsx */
 
     return (
         <>
@@ -21,7 +57,25 @@ export default function OfertasPage() {
                 <section className="ofertas-hero">
                     <div className="hero-content">
                         <h1>🔥 Ofertas Imperdíveis</h1>
-                        <p>Aproveite nossos preços especiais com até 24% de desconto!</p>
+                        <p>Aproveite nossos preços especiais com até 36% de desconto!</p>
+                        <div className="hero-stats">
+                            <div className="stat-item">
+                                <span className="stat-icon">🎯</span>
+                                <span className="stat-text">{ofertas.length} Ofertas Ativas</span>
+                            </div>
+                            <div className="stat-item">
+                                <span className="stat-icon">💰</span>
+                                <span className="stat-text">Até 36% OFF</span>
+                            </div>
+                            <div className="stat-item">
+                                <span className="stat-icon">⏰</span>
+                                <span className="stat-text">Por Tempo Limitado</span>
+                            </div>
+                            <div className="stat-item">
+                                <span className="stat-icon">🚚</span>
+                                <span className="stat-text">Frete Grátis*</span>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -42,24 +96,84 @@ export default function OfertasPage() {
                             <h3>Entrega Grátis</h3>
                             <p>Acima de R$ 100,00</p>
                         </div>
+                        <div className="info-card">
+                            <span className="info-icon">💳</span>
+                            <h3>Parcelamento</h3>
+                            <p>Em até 3x sem juros</p>
+                        </div>
+                    </div>
+
+                    <div className="filtros-ofertas">
+                        <h3>🏷️ Filtrar por Tipo:</h3>
+                        <div className="filtros-buttons">
+                            <button 
+                                className={`filtro-btn ${filtroCategoria === 'todas' ? 'active' : ''}`}
+                                onClick={() => setFiltroCategoria('todas')}
+                            >
+                                🛒 Todas as Ofertas
+                            </button>
+                            <button 
+                                className={`filtro-btn ${filtroCategoria === 'super' ? 'active' : ''}`}
+                                onClick={() => setFiltroCategoria('super')}
+                            >
+                                🔥 Super Ofertas (30%+)
+                            </button>
+                            <button 
+                                className={`filtro-btn ${filtroCategoria === 'especial' ? 'active' : ''}`}
+                                onClick={() => setFiltroCategoria('especial')}
+                            >
+                                ⭐ Ofertas Especiais
+                            </button>
+                            <button 
+                                className={`filtro-btn ${filtroCategoria === 'dia' ? 'active' : ''}`}
+                                onClick={() => setFiltroCategoria('dia')}
+                            >
+                                📅 Ofertas do Dia
+                            </button>
+                            <button 
+                                className={`filtro-btn ${filtroCategoria === 'relampago' ? 'active' : ''}`}
+                                onClick={() => setFiltroCategoria('relampago')}
+                            >
+                                ⚡ Ofertas Relâmpago
+                            </button>
+                        </div>
                     </div>
 
                     <div className="ofertas-grid">
-                        {ofertas.map(oferta => (
-                            <div key={oferta.id} className="oferta-card">
-                                <div className="desconto-badge">-{oferta.desconto}%</div>
-                                <div className="oferta-imagem">{oferta.imagem}</div>
-                                <div className="oferta-info">
-                                    <h3 className="oferta-nome">{oferta.nome}</h3>
-                                    <p className="oferta-unidade">{oferta.unidade}</p>
-                                    <div className="precos">
-                                        <span className="preco-antigo">R$ {oferta.precoAntigo.toFixed(2)}</span>
-                                        <span className="preco-oferta">R$ {oferta.precoOferta.toFixed(2)}</span>
+                        {ofertas
+                            .filter(oferta => filtroCategoria === 'todas' || oferta.categoriaOferta === filtroCategoria)
+                            .map(oferta => {
+                                const economia = oferta.precoAntigo - oferta.precoOferta;
+                                return (
+                                    <div key={oferta.id} className={`oferta-card ${oferta.categoriaOferta}`}>
+                                        <div className="badges">
+                                            <div className="desconto-badge">-{oferta.desconto}%</div>
+                                            {oferta.estoque === 'limitado' && (
+                                                <div className="estoque-badge">⚠️ Limitado</div>
+                                            )}
+                                            {oferta.categoriaOferta === 'super' && (
+                                                <div className="categoria-badge super">🔥 SUPER</div>
+                                            )}
+                                            {oferta.categoriaOferta === 'relampago' && (
+                                                <div className="categoria-badge relampago">⚡ RELÂMPAGO</div>
+                                            )}
+                                        </div>
+                                        <div className="oferta-imagem">
+                                            <img src={oferta.imagem} alt={oferta.nome} />
+                                        </div>
+                                        <div className="oferta-info">
+                                            <h3 className="oferta-nome">{oferta.nome}</h3>
+                                            <p className="oferta-unidade">📦 {oferta.unidade}</p>
+                                            <div className="precos">
+                                                <span className="preco-antigo">De: R$ {oferta.precoAntigo.toFixed(2)}</span>
+                                                <span className="preco-oferta">Por: R$ {oferta.precoOferta.toFixed(2)}</span>
+                                            </div>
+                                            <p className="economia">💰 Economize R$ {economia.toFixed(2)}</p>
+                                            <button className="btn-comprar">🛒 Aproveitar Oferta</button>
+                                        </div>
                                     </div>
-                                    <button className="btn-comprar">Aproveitar Oferta</button>
-                                </div>
-                            </div>
-                        ))}
+                                );
+                            })}
                     </div>
                 </section>
             </main>

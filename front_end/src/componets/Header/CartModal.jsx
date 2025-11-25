@@ -1,5 +1,4 @@
-// CartModal.jsx
-import { useCart } from './CartContext';
+import { useCart } from '../../contexts/cartcontext';
 import { Link } from 'react-router-dom';
 
 const CartModal = ({ isOpen, onClose }) => {
@@ -11,7 +10,7 @@ const CartModal = ({ isOpen, onClose }) => {
         <div className="cart-modal-overlay" onClick={onClose}>
             <div className="cart-modal" onClick={(e) => e.stopPropagation()}>
                 <div className="cart-header">
-                    <h2>Meu Carrinho</h2>
+                    <h2>🛒 Meu Carrinho</h2>
                     <button className="close-btn" onClick={onClose}>×</button>
                 </div>
                 
@@ -29,10 +28,11 @@ const CartModal = ({ isOpen, onClose }) => {
                                 {cartItems.map(item => (
                                     <div key={item.id} className="cart-item">
                                         <div className="item-image">
-                                            {item.image || '📦'}
+                                            <img src={item.image} alt={item.name} />
                                         </div>
                                         <div className="item-details">
                                             <h4>{item.name}</h4>
+                                            <p className="item-unit">{item.unit}</p>
                                             <p className="item-price">R$ {item.price.toFixed(2)}</p>
                                         </div>
                                         <div className="item-quantity">
@@ -52,6 +52,7 @@ const CartModal = ({ isOpen, onClose }) => {
                                         <button 
                                             className="remove-btn"
                                             onClick={() => removeFromCart(item.id)}
+                                            aria-label="Remover item"
                                         >
                                             🗑️
                                         </button>
@@ -67,8 +68,8 @@ const CartModal = ({ isOpen, onClose }) => {
                                     <button className="clear-cart-btn" onClick={clearCart}>
                                         Limpar Carrinho
                                     </button>
-                                    <Link to="/checkout" className="checkout-btn" onClick={onClose}>
-                                        Finalizar Compra
+                                    <Link to="/carrinho" className="checkout-btn" onClick={onClose}>
+                                        Ver Carrinho
                                     </Link>
                                 </div>
                             </div>
