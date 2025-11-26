@@ -46,6 +46,32 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const registrar = async (nome, email, senha, cargo = 'Funcionário', salario = 0.0) => {
+        try {
+            const response = await api.post('/auth/registrar', { 
+                nome, 
+                email, 
+                senha, 
+                cargo, 
+                salario 
+            });
+            const { token, funcionario } = response.data;
+            
+            localStorage.setItem('token', token);
+            localStorage.setItem('user', JSON.stringify(funcionario));
+            api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+            
+            setUser(funcionario);
+            return { success: true, message: response.data.message };
+        } catch (error) {
+            console.error('Erro no registro:', error);
+            return { 
+                success: false, 
+                error: error.response?.data?.message || 'Erro ao cadastrar usuário' 
+            };
+        }
+    };
+
     const logout = () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
@@ -57,6 +83,7 @@ export const AuthProvider = ({ children }) => {
         user,
         loading,
         login,
+        registrar,
         logout,
         isAuthenticated: !!user,
         isFuncionario: user?.tipo === 'FUNCIONARIO' || user?.role === 'ADMIN'

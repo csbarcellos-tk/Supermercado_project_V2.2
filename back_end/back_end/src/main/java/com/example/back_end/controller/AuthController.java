@@ -45,4 +45,45 @@ public class AuthController {
             return ResponseEntity.status(404).body(Map.of("message", "Funcionário não encontrado."));
         }
     }
+
+    @PostMapping("/registrar")
+    public ResponseEntity<?> registrar(@RequestBody Map<String, Object> dados) {
+        try {
+            String email = (String) dados.get("email");
+            
+            // Verifica se o email já existe
+            Optional<FuncionarioModel> funcionarioExistente = funcionarioRepository.findByEmail(email);
+            if (funcionarioExistente.isPresent()) {
+                return ResponseEntity.status(409).body(Map.of("message", "Email já cadastrado."));
+            }
+
+            // Cria novo funcionário
+            FuncionarioModel novoFuncionario = new FuncionarioModel();
+            novoFuncionario.setNome((String) dados.get("nome"));
+            novoFuncionario.setEmail(email);
+            novoFuncionario.setSenha(passwordEncoder.encode((String) dados.get("senha")));
+            novoFuncionario.setCargo((String) dados.getOrDefault("cargo", "Funcionário"));
+            novoFuncionario.setSalario(dados.get("salario") != null ? 
+                ((Number) dados.get("salario")).doubleValue() : 0.0);
+            novoFuncionario.setDataAdmissao(java.time.LocalDate.now());
+
+            // Salva no banco
+            FuncionarioModel funcionarioSalvo = funcionarioRepository.save(novoFuncionario);
+
+            // Retorna resposta com token
+            Map<String, Object> response = new HashMap<>();
+            response.put("token", "fake-jwt-token-" + funcionarioSalvo.getId());
+            response.put("funcionario", Map.of(
+                "id", funcionarioSalvo.getId(),
+                "nome", funcionarioSalvo.getNome(),
+                "email", funcionarioSalvo.getEmail(),
+                "cargo", funcionarioSalvo.getCargo()
+            ));
+            response.put("message", "Cadastro realizado com sucesso!");
+
+            return ResponseEntity.status(201).body(response);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(Map.of("message", "Erro ao registrar: " + e.getMessage()));
+        }
+    }
 }
