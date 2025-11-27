@@ -1,3 +1,5 @@
+// front_end/src/App.jsx
+// Configuração principal do aplicativo com rotas e provedores de contexto
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import './App.css'
 import { AuthProvider } from './contexts/AuthContext'

@@ -1,3 +1,5 @@
+// front_end/src/components/PrivateRoute.jsx
+// Componente de rota privada que protege rotas para usuários autenticados
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 

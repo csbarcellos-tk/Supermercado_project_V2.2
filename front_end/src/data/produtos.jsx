@@ -1,5 +1,5 @@
+// front_end/src/data/produtos.jsx
 // Catálogo centralizado de produtos
-// URLs de imagens do Unsplash para produtos reais
 
 export const produtos = [
     // Grãos e Cereais

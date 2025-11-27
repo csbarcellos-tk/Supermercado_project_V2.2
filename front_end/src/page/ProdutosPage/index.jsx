@@ -1,4 +1,6 @@
+
 // pages/ProdutosPage/index.jsx
+// Página do catálogo de produtos com busca, filtros e integração ao carrinho e favoritos
 import { useState } from 'react';
 import Header from '../../componets/Header';
 import Footer from '../../componets/Footer';

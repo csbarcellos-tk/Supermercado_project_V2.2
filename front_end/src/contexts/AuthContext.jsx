@@ -1,3 +1,5 @@
+// front_end/src/contexts/AuthContext.jsx
+// Contexto de autenticação para gerenciar login, registro e estado do usuário
 import { createContext, useContext, useState, useEffect } from 'react';
 import api from '../service/api';
 

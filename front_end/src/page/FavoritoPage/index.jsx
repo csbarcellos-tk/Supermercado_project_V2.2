@@ -1,4 +1,5 @@
 // pages/FavoritosPage/index.jsx
+// Página de favoritos com integração ao carrinho de compras
 import { useState, useEffect } from 'react';
 import Header from '../../componets/Header';
 import Footer from '../../componets/Footer';

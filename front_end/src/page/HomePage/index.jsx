@@ -1,3 +1,5 @@
+// front_end/src/page/HomePage/index.jsx
+// Página inicial do Hiper + Mercado com destaques e serviços
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom'; // ← Adicione esta importação
 import api from '../../service/api';

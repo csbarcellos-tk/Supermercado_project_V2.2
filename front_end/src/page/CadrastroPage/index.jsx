@@ -1,238 +1,89 @@
+// front_end/src/page/CadrastroPage/index.jsx
+// Página de cadastro de usuário com validação de formulário
 import { useForm } from 'react-hook-form';
-import './style.css';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import api from '../../services/api';
+import './style.css';
 
-const esquemaDeCadastro = yup.object({
-    nome: yup
-        .string()
-        .required('O nome é obrigatório')
-        .min(3, 'O nome deve ter pelo menos 3 caracteres'),
-    email: yup
-        .string()
-        .email('Formato de e-mail inválido')
-        .required('O e-mail é obrigatório'),
-    senha: yup
-        .string()
-        .min(3, 'A senha deve ter pelo menos 3 caracteres')
-        .required('A senha é obrigatória'),
-    confirmaSenha: yup
-        .string()
-        .oneOf([yup.ref('senha'), null], 'As senhas devem ser iguais')
-        .required('A confirmação de senha é obrigatória'),
+const schema = yup.object({
+    nome: yup.string().required('O nome é obrigatório').min(3, 'Mínimo 3 caracteres'),
+    email: yup.string().email('E-mail inválido').required('O e-mail é obrigatório'),
+    senha: yup.string().min(3, 'Mínimo 3 caracteres').required('A senha é obrigatória'),
+    confirmaSenha: yup.string()
+        .oneOf([yup.ref('senha')], 'As senhas devem ser iguais')
+        .required('Confirme a senha'),
 });
 
 export default function CadastroPage() {
-    const {
-        register: registraCampo, 
-        handleSubmit: lidarComEnvioFormulario, 
-        formState: { errors: erroDoFormulario, isSubmitting: estaEnviando }, 
-        reset: limparCamposDoFormulario,
-    } = useForm({
-        resolver: yupResolver(esquemaDeCadastro),
-        defaultValues: {
-            nome: '',
-            email: '',
-            senha: '',
-            confirmaSenha: '',
-        }
+    const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
+        resolver: yupResolver(schema),
     });
 
-    async function enviarDados(dadosDoFormulario) {
-        const dadosApi = {
-            nome: dadosDoFormulario.nome,
-            email: dadosDoFormulario.email,
-            senha: dadosDoFormulario.senha,
-        };
-        
-        console.log('🎯 INICIANDO CADASTRO...');
-        console.log('📦 Dados enviados:', dadosApi);
-        console.log('🌐 URL da requisição: POST http://localhost:8080/usuario');
-        
+    const onSubmit = async (data) => {
         try {
-            console.log('🔄 Fazendo requisição para API...');
-            const resposta = await api.post('/usuario', dadosApi);
-            
-            console.log('✅ RESPOSTA DA API:', {
-                status: resposta.status,
-                data: resposta.data,
-                headers: resposta.headers
-            });
-            
-            alert('✅ Usuário cadastrado com sucesso!');
-            limparCamposDoFormulario();
-            
+            const { nome, email, senha } = data;
+            await api.post('/usuario', { nome, email, senha });
+            alert('Usuário cadastrado com sucesso!');
+            reset();
         } catch (erro) {
-            console.error('❌ ERRO DETALHADO:', {
-                message: erro.message,
-                code: erro.code,
-                response: {
-                    status: erro.response?.status,
-                    data: erro.response?.data,
-                    headers: erro.response?.headers
-                },
-                request: erro.request
-            });
-            
-            if (erro.code === 'ERR_NETWORK') {
-                alert('❌ Erro de conexão: Spring Boot não está respondendo. Verifique se está rodando na porta 8080.');
-            } else if (erro.response?.status === 404) {
-                alert('❌ Endpoint não encontrado: /usuario não existe no Spring Boot.');
-            } else if (erro.response?.status === 500) {
-                alert('❌ Erro interno no servidor: Verifique os logs do Spring Boot.');
-            } else if (erro.response?.data?.message) {
-                alert(`❌ Erro: ${erro.response.data.message}`);
-            } else if (erro.response?.data) {
-                alert(`❌ Erro: ${JSON.stringify(erro.response.data)}`);
-            } else {
-                alert('❌ Erro ao cadastrar usuário: ' + erro.message);
-            }
-        }
-    }
-
-    const aoEnviar = async (dados) => {
-        await enviarDados(dados);
-    };
-
-    const testarEndpointsAPI = async () => {
-        console.log('🧪 TESTANDO ENDPOINTS DA API...');
-        
-        try {
-            console.log('🔄 Testando GET /usuario...');
-            const resposta = await api.get('/usuario');
-            console.log('✅ GET /usuario - SUCESSO:', resposta.data);
-            alert(`✅ GET /usuario funciona! ${resposta.data.length} usuários encontrados.`);
-        } catch (erro) {
-            console.error('❌ GET /usuario - FALHOU:', erro);
-
-            try {
-                console.log('🔄 Tentando GET /usuari...');
-                const resposta2 = await api.get('/usuario');
-                console.log('✅ GET /usuario - SUCESSO:', resposta2.data);
-                alert(`✅ GET /usuario funciona! ${resposta2.data.length} usuários. Use este endpoint.`);
-            } catch (erro2) {
-                console.error('❌ GET /usuario - TAMBÉM FALHOU:', erro2);
-                alert('❌ Ambos endpoints falharam. Spring Boot pode estar offline.');
-            }
-        }
-    };
-
-    const testarPostEndpoints = async () => {
-        const dadosTeste = {
-            nome: "Usuário Teste",
-            email: "teste@email.com",
-            senha: "123456"
-        };
-        
-        console.log('🧪 TESTANDO POST EM AMBOS ENDPOINTS...');
-
-        try {
-            console.log('🔄 Testando POST /usuario...');
-            const resposta = await api.post('/usuario', dadosTeste);
-            console.log('✅ POST /usuario - SUCESSO:', resposta.data);
-            alert('✅ POST /usuario funciona! Usuário criado.');
-        } catch (erro) {
-            console.error('❌ POST /usuario - FALHOU:', erro);
-
-            try {
-                console.log('🔄 Testando POST /usuario...');
-                const resposta2 = await api.post('/usuario', dadosTeste);
-                console.log('✅ POST /usuario - SUCESSO:', resposta2.data);
-                alert('✅ POST /usuario funciona! Use este endpoint.');
-            } catch (erro2) {
-                console.error('❌ POST /usuario - TAMBÉM FALHOU:', erro2);
-                alert('❌ Ambos POST endpoints falharam.');
-            }
+            const mensagem = erro.response?.data?.message || erro.message || 'Erro ao cadastrar';
+            alert(`Erro: ${mensagem}`);
+            console.error(erro);
         }
     };
 
     return (
         <div className="cadastro-container">
-            <h1>📝 Cadastro de Usuário</h1>
+            <h1>Cadastro de Usuário</h1>
 
-            <div className="test-buttons">
-                <button 
-                    type="button" 
-                    onClick={testarEndpointsAPI}
-                    className="test-btn"
-                >
-                    🧪 Testar GET Endpoints
-                </button>
-                
-                <button 
-                    type="button" 
-                    onClick={testarPostEndpoints}
-                    className="test-btn"
-                    style={{background: '#28a745'}}
-                >
-                    🧪 Testar POST Endpoints
-                </button>
-            </div>
-
-            <div className="endpoint-info">
-                <small>
-                    <strong>Endpoint atual:</strong> POST /usuario
-                </small>
-            </div>
-
-            <form noValidate onSubmit={lidarComEnvioFormulario(aoEnviar)}>
+            <form noValidate onSubmit={handleSubmit(onSubmit)}>
                 <div className="campo">
-                    <label htmlFor='campo-nome'>Nome:</label>
+                    <label htmlFor='nome'>Nome:</label>
                     <input
                         type="text"
-                        id='campo-nome'
+                        id='nome'
                         placeholder='Ex.: Maria Silva'
-                        {...registraCampo('nome')}
+                        {...register('nome')}
                     />
-                    {erroDoFormulario.nome && (
-                        <span className="erro">{erroDoFormulario.nome.message}</span>
-                    )}
+                    {errors.nome && <span className="erro">{errors.nome.message}</span>}
                 </div>
 
                 <div className="campo">
-                    <label htmlFor='campo-email'>Email:</label>
+                    <label htmlFor='email'>Email:</label>
                     <input
                         type="email"
-                        id='campo-email'
+                        id='email'
                         placeholder='Ex.: usuario@gmail.com'
-                        {...registraCampo('email')}
+                        {...register('email')}
                     />
-                    {erroDoFormulario.email && (
-                        <span className="erro">{erroDoFormulario.email.message}</span>
-                    )}
+                    {errors.email && <span className="erro">{errors.email.message}</span>}
                 </div>
 
                 <div className="campo">
-                    <label>Senha:</label>
+                    <label htmlFor='senha'>Senha:</label>
                     <input
                         type="password"
+                        id='senha'
                         placeholder='Mínimo 3 caracteres'
-                        {...registraCampo('senha')}
+                        {...register('senha')}
                     />
-                    {erroDoFormulario.senha && (
-                        <span className="erro">{erroDoFormulario.senha.message}</span>
-                    )}
+                    {errors.senha && <span className="erro">{errors.senha.message}</span>}
                 </div>
 
                 <div className="campo">
-                    <label>Confirmar Senha:</label>
+                    <label htmlFor='confirmaSenha'>Confirmar Senha:</label>
                     <input
                         type="password"
+                        id='confirmaSenha'
                         placeholder='Digite a senha novamente'
-                        {...registraCampo('confirmaSenha')}
+                        {...register('confirmaSenha')}
                     />
-                    {erroDoFormulario.confirmaSenha && (
-                        <span className="erro">{erroDoFormulario.confirmaSenha.message}</span>
-                    )}
+                    {errors.confirmaSenha && <span className="erro">{errors.confirmaSenha.message}</span>}
                 </div>
                 
-                <button 
-                    type="submit" 
-                    disabled={estaEnviando}
-                    className="submit-btn"
-                >
-                    {estaEnviando ? '🔄 Cadastrando...' : '✅ Cadastrar Usuário'}
+                <button type="submit" disabled={isSubmitting} className="submit-btn">
+                    {isSubmitting ? 'Cadastrando...' : 'Cadastrar'}
                 </button>
             </form>
         </div>

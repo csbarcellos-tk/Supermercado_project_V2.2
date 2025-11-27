@@ -1,4 +1,5 @@
 // src/context/CartContext.jsx
+// Contexto do carrinho de compras para gerenciar itens adicionados, removidos e quantidades
 import { createContext, useContext, useState } from 'react';
 
 // Criar o Context

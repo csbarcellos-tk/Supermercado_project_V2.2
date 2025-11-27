@@ -1,3 +1,5 @@
+// front_end/src/page/ContatoPage/index.jsx
+// Página de contato com informações e formulário de contato
 import { useState } from 'react';
 import Header from '../../componets/Header';
 import Footer from '../../componets/Footer';

@@ -1,3 +1,5 @@
+// front_end/src/service/api.js
+// Configuração da instância Axios para comunicação com a API backend
 import axios from 'axios';
 
 const api = axios.create({

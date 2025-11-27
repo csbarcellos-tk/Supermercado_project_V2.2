@@ -1,4 +1,5 @@
 // src/pages/CarrinhoPage/index.jsx
+// Página do carrinho de compras com gerenciamento de itens e resumo do pedido
 import { useCart } from '../../contexts/cartcontext';
 import { Link } from 'react-router-dom';
 import Header from '../../componets/Header';

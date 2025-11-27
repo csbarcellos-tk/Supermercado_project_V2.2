@@ -1,3 +1,5 @@
+// front_end/src/page/AdminDashboard/index.jsx
+// Página do Dashboard Administrativo para gerenciar o mercado
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import './style.css';

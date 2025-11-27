@@ -1,3 +1,5 @@
+// front_end/src/contexts/ThemeContext.jsx
+// Contexto de tema para gerenciar tema claro/escuro na aplicação
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();

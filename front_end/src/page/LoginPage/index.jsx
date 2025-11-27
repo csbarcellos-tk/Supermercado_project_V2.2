@@ -1,3 +1,5 @@
+// front_end/src/page/LoginPage/index.jsx
+// Página de login e registro de funcionários com validação e integração com AuthContext
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -10,9 +12,7 @@ export default function LoginPage() {
         nome: '',
         email: '',
         password: '',
-        confirmPassword: '',
-        cargo: '',
-        salario: ''
+        confirmPassword: ''
     });
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
@@ -48,9 +48,7 @@ export default function LoginPage() {
             const result = await registrar(
                 formData.nome,
                 formData.email,
-                formData.password,
-                formData.cargo || 'Funcionário',
-                parseFloat(formData.salario) || 0.0
+                formData.password
             );
             
             setLoading(false);
@@ -81,9 +79,7 @@ export default function LoginPage() {
             nome: '',
             email: '',
             password: '',
-            confirmPassword: '',
-            cargo: '',
-            salario: ''
+            confirmPassword: ''
         });
     };
 
@@ -174,34 +170,6 @@ export default function LoginPage() {
                                         placeholder="••••••••"
                                         disabled={loading}
                                         minLength={6}
-                                    />
-                                </div>
-
-                                <div className="form-group">
-                                    <label htmlFor="cargo">💼 Cargo</label>
-                                    <input
-                                        type="text"
-                                        id="cargo"
-                                        name="cargo"
-                                        value={formData.cargo}
-                                        onChange={handleChange}
-                                        placeholder="Ex: Vendedor, Gerente..."
-                                        disabled={loading}
-                                    />
-                                </div>
-
-                                <div className="form-group">
-                                    <label htmlFor="salario">💰 Salário</label>
-                                    <input
-                                        type="number"
-                                        id="salario"
-                                        name="salario"
-                                        value={formData.salario}
-                                        onChange={handleChange}
-                                        placeholder="0.00"
-                                        disabled={loading}
-                                        step="0.01"
-                                        min="0"
                                     />
                                 </div>
                             </>

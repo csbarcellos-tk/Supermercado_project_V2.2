@@ -1,3 +1,5 @@
+// front_end/src/page/OfertasPage/index.jsx
+// Página de ofertas com produtos em promoção e filtros por categoria
 import { useState, useMemo } from 'react';
 import Header from '../../componets/Header';
 import Footer from '../../componets/Footer';

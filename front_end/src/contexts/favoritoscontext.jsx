@@ -1,4 +1,5 @@
 // contexts/favoritoscontext.jsx
+// Contexto de favoritos para gerenciar produtos marcados como favoritos pelo usuário
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const FavoritosContext = createContext();
